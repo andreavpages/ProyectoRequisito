@@ -1,0 +1,28 @@
+{
+  "name": "smart-iuris",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ecosistema SmartIuris — monorepo con frontend (Next.js) y backend (Express) separados",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "predev": "node scripts/check-ports.mjs",
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "ports:free": "node scripts/free-ports.mjs",
+    "dev:web": "npm run dev --workspace @smart-iuris/web",
+    "dev:api": "npm run dev --workspace @smart-iuris/api",
+    "build": "npm run build --workspaces --if-present",
+    "start": "concurrently -n api,web -c magenta,cyan \"npm:start:api\" \"npm:start:web\"",
+    "start:web": "npm run start --workspace @smart-iuris/web",
+    "start:api": "npm run start --workspace @smart-iuris/api",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

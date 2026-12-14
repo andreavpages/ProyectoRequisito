@@ -1,0 +1,25 @@
+# dependencias
+node_modules/
+
+# builds
+.next/
+out/
+dist/
+build/
+.turbo/
+
+# cobertura
+coverage/
+
+# entorno (los .example sí se versionan)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# misceláneos
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+.vercel

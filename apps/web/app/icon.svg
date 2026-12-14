@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Ponslink Software">
+  <rect width="64" height="64" rx="14" fill="#13273F" />
+  <g fill="none" stroke="#E9D4C3" stroke-width="4" stroke-linecap="round">
+    <path d="M18 37.5C18 12 46 12 46 37.5" />
+    <circle cx="18" cy="43" r="5.5" />
+    <circle cx="46" cy="43" r="5.5" />
+    <path d="M10 49H54" />
+  </g>
+</svg>

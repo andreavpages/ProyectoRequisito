@@ -1,0 +1,27 @@
+{
+  "name": "@smart-iuris/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API REST de SmartIuris (Express 5 + TypeScript)",
+  "main": "src/server.ts",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@smart-iuris/shared": "*",
+    "cors": "^2.8.5",
+    "express": "^5",
+    "helmet": "^8"
+  },
+  "devDependencies": {
+    "@types/cors": "^2",
+    "@types/express": "^5",
+    "@types/node": "^24",
+    "tsx": "^4",
+    "typescript": "^5.9.3"
+  }
+}
