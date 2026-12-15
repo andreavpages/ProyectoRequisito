@@ -76,6 +76,8 @@ p { margin: 0; }
 .skip-link:focus { top: 1rem; }
 
 :focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
+.page-section:focus,
+.arquitectura:focus { outline: none; }
 .site-header :focus-visible,
 .site-footer :focus-visible { outline-color: var(--cream); }
 
