@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartIuris — Portal LegalTech</title>
+  <meta name="description" content="Portal de entrada de SmartIuris (Ponslink Software): investiga con IAJURISS, organiza con Logseq y fórmate en el Curso Virtual LegalTech.">
+  <meta name="theme-color" content="#13273F">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Iconos SVG locales: sin dependencias de icon-fonts -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <img src="img/ponslink-logo.svg" alt="" width="52" height="26">
+        <span class="brand-text">
+          <span class="brand-name">SmartIuris</span>
+          <span class="brand-tagline">Ponslink Software</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#inicio" data-tab="inicio" aria-current="page">Inicio</a>
+        <a href="#investigar" data-tab="investigar">1. Investigar</a>
+        <a href="#asi-funciona" data-tab="asi-funciona">2. Así funciona</a>
+        <a href="#formarme" data-tab="formarme">3. Formarme</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container main-content">
+    <section id="inicio" class="page-section is-active" tabindex="-1" aria-labelledby="inicio-title">
+      <div class="section-header">
+        <span class="eyebrow">Portal SmartIuris</span>
+        <h1 id="inicio-title">Tu flujo de trabajo jurídico en tres pasos</h1>
+        <p class="lead">Investiga, organiza y fórmate con las herramientas que usarás en la clínica. Cada tarjeta te lleva directo a la herramienta.</p>
+      </div>
+
+      <aside class="notice notice--ethics" role="note" aria-label="Aviso de uso responsable">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-check"></use></svg>
+        <p>Usa solo casos simulados o anonimizados. No ingreses datos personales de usuarios reales de la clínica.</p>
+      </aside>
+
+      <div class="tool-grid">
+        <article class="tool-card">
+          <div class="tool-card__body">
+            <div class="tool-card__top">
+              <span class="tool-card__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-search"></use></svg></span>
+              <span class="step-label">Paso 1</span>
+            </div>
+            <h2>Investigar en IAJURISS</h2>
+            <p>IAJURISS es un sitio web de IA jurídica venezolana: haz preguntas en lenguaje natural y obtén legislación y sentencias del TSJ con referencia y enlace al documento original.</p>
+            <ul class="check-list">
+              <li>Búsqueda en lenguaje natural.</li>
+              <li>Referencia y enlace al documento original.</li>
+              <li>Contrasta la cita antes de usarla.</li>
+            </ul>
+          </div>
+          <div class="tool-card__footer">
+            <a class="text-link" href="#investigar">Ver consejos de búsqueda <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            <a class="btn btn-primary" href="https://iajuriss.com" data-iajuriss target="_blank" rel="noopener">Abrir IAJURISS <svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-card__body">
+            <div class="tool-card__top">
+              <span class="tool-card__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+              <span class="step-label">Paso 2</span>
+            </div>
+            <h2>Organizar en Logseq</h2>
+            <p>Captura y ordena tus notas en un grafo local. Usa plantillas de expediente, enlaces bidireccionales y tarjetas de repaso para no perder el hilo.</p>
+            <ul class="check-list">
+              <li>Plantillas de expediente: divorcio, sucesión y compraventa.</li>
+              <li>Enlaces bidireccionales, grafo y tarjetas de repaso.</li>
+              <li>Captura desde el navegador con Logseq Web Clipper.</li>
+            </ul>
+            <p class="privacy-note"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg><span>Tus notas y expedientes se guardan en tu equipo</span></p>
+          </div>
+          <div class="tool-card__footer">
+            <a class="text-link" href="https://logseq.com" data-logseq-download target="_blank" rel="noopener">¿No lo tienes? Descargar Logseq <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg></a>
+            <a class="text-link" href="#asi-funciona">Ver cómo funciona <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            <a class="btn btn-primary" href="logseq://" data-logseq target="_blank" rel="noopener">Abrir mi repositorio <svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-card__body">
+            <div class="tool-card__top">
+              <span class="tool-card__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-school"></use></svg></span>
+              <span class="step-label">Paso 3</span>
+            </div>
+            <h2>Formarme en LegalTech</h2>
+            <p>Curso de cinco módulos y un proyecto final para usar la IA con criterio jurídico y verificar fuentes.</p>
+            <ul class="check-list">
+              <li>Cinco módulos y proyecto final.</li>
+              <li>Prompts jurídicos y uso ético de IA.</li>
+              <li>Verificación de fuentes.</li>
+            </ul>
+          </div>
+          <div class="tool-card__footer">
+            <a class="text-link" href="#formarme">Ver temario del curso <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            <a class="btn btn-primary" href="https://TODO-URL-KAJABI.example" data-kajabi target="_blank" rel="noopener">Acceder al Curso Virtual <svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="investigar" class="page-section" tabindex="-1" aria-labelledby="investigar-title">
+      <div class="section-header">
+        <span class="eyebrow">Paso 1</span>
+        <h2 id="investigar-title">Investigar en IAJURISS</h2>
+        <p class="lead">IAJURISS es un sitio web de IA jurídica venezolana. Sirve para buscar legislación y sentencias del TSJ en lenguaje natural, con referencia y enlace al documento original.</p>
+      </div>
+
+      <section class="panel" aria-labelledby="investigar-como">
+        <h3 id="investigar-como">Cómo aprovecharlo</h3>
+        <ul class="check-list">
+          <li>Haz la pregunta como se la harías a un colega: «¿Qué ha dicho el TSJ sobre la pensión de alimentos en 2025?».</li>
+          <li>Revisa la referencia y abre el documento original.</li>
+          <li>Contrasta la cita con el texto oficial antes de incluirla en un escrito.</li>
+        </ul>
+      </section>
+
+      <aside class="notice notice--tip" aria-labelledby="tip-sentencias">
+        <div class="notice__title">
+          <svg class="icon icon--lg" aria-hidden="true"><use href="#i-bulb"></use></svg>
+          <h3 id="tip-sentencias">Consejo para sentencias concretas</h3>
+        </div>
+        <p>Si buscas una sentencia concreta, adjúntala a tu consulta; IAJURISS ubica mejor las leyes que las sentencias descritas solo con palabras.</p>
+      </aside>
+
+      <div class="actions-row">
+        <a class="btn btn-primary" href="https://iajuriss.com" data-iajuriss target="_blank" rel="noopener">Abrir IAJURISS <svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+        <a class="btn btn-secondary" href="#asi-funciona">Continuar: así funciona <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+      <p class="fine-print">IAJURISS es un sitio externo y se abre en una pestaña nueva. SmartIuris no aloja sus resultados.</p>
+    </section>
+
+    <section id="asi-funciona" class="page-section" tabindex="-1" aria-labelledby="asi-funciona-title">
+      <div class="section-header">
+        <span class="eyebrow">Paso 2</span>
+        <h2 id="asi-funciona-title">Así funciona: de IAJURISS a Logseq</h2>
+        <p class="lead">Sigue el viaje de una sola cita en un caso simulado: desde la consulta hasta la nota local. La integración la hace el Logseq Web Clipper; esta página solo organiza la demo y te guía por los pasos.</p>
+      </div>
+
+      <aside class="notice notice--case" aria-label="Caso simulado de la demo">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-info"></use></svg>
+        <p><strong>Caso simulado:</strong> divorcio contencioso. <strong>Cita de ejemplo:</strong> una sentencia del TSJ sobre pensión de alimentos.</p>
+      </aside>
+
+      <aside class="notice notice--ethics" role="note" aria-label="Aviso de uso responsable">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-check"></use></svg>
+        <p>Usa solo casos simulados o anonimizados. No ingreses datos personales de usuarios reales de la clínica.</p>
+      </aside>
+
+      <details class="setup">
+        <summary>Antes de empezar (una sola vez)</summary>
+        <ol class="setup-list">
+          <li>Instala <strong>Logseq</strong> desde <a href="https://logseq.com" data-logseq-download target="_blank" rel="noopener">logseq.com</a>.</li>
+          <li>Instala <strong>Logseq Web Clipper</strong> desde la tienda de tu navegador. <!-- TODO: enlace real a la ficha de la extensión (Chrome Web Store / Firefox Add-ons). --></li>
+          <li>Activa la <strong>API HTTP</strong> en Ajustes de Logseq. <!-- TODO: confirmar con el compañero de Logseq la ruta exacta («Funciones avanzadas», API HTTP). --></li>
+          <li>Crea un <strong>token</strong> y pégalo en el clipper. El token se guarda solo en tu equipo.</li>
+        </ol>
+        <p class="fine-print">El token es local: no se comparte con SmartIuris ni con IAJURISS.</p>
+      </details>
+
+      <ol class="journey">
+        <li class="journey-step">
+          <div class="journey-step__content">
+            <div class="step-heading">
+              <span class="step-number" aria-hidden="true">1</span>
+              <h3>Consulto en IAJURISS</h3>
+            </div>
+            <p>Escribo mi pregunta en lenguaje natural, como se la haría a un colega.</p>
+          </div>
+          <figure class="step-figure">
+            <!-- TODO: reemplazar por la captura real img/paso1-consulta.png -->
+            <div class="capture-frame">
+              <img src="img/paso1-consulta.png" alt="Consulta en lenguaje natural en IAJURISS" data-capture>
+              <span class="capture-pending" hidden>Captura pendiente</span>
+            </div>
+            <figcaption>Consulta en lenguaje natural en IAJURISS.</figcaption>
+            <button type="button" class="btn btn-small btn-ghost capture-trigger" data-capture-src="img/paso1-consulta.png" data-capture-alt="Consulta en lenguaje natural en IAJURISS" data-capture-caption="Consulta en lenguaje natural en IAJURISS.">Ver captura de respaldo</button>
+          </figure>
+        </li>
+
+        <li class="journey-step">
+          <div class="journey-step__content">
+            <div class="step-heading">
+              <span class="step-number" aria-hidden="true">2</span>
+              <h3>Reviso el resultado</h3>
+            </div>
+            <p>Cada resultado trae su referencia (tribunal, sala, expediente y fecha; o Gaceta Oficial) y un enlace al documento original.</p>
+          </div>
+          <figure class="step-figure">
+            <!-- TODO: reemplazar por la captura real img/paso2-referencias.png -->
+            <div class="capture-frame">
+              <img src="img/paso2-referencias.png" alt="Resultado de IAJURISS con referencia y enlace al documento original" data-capture>
+              <span class="capture-pending" hidden>Captura pendiente</span>
+            </div>
+            <figcaption>Resultado con referencia y enlace al documento original.</figcaption>
+            <button type="button" class="btn btn-small btn-ghost capture-trigger" data-capture-src="img/paso2-referencias.png" data-capture-alt="Resultado de IAJURISS con referencia y enlace al documento original" data-capture-caption="Resultado con referencia y enlace al documento original.">Ver captura de respaldo</button>
+          </figure>
+        </li>
+
+        <li class="journey-step">
+          <div class="journey-step__content">
+            <div class="step-heading">
+              <span class="step-number" aria-hidden="true">3</span>
+              <h3>Capturo con el clipper</h3>
+            </div>
+            <p>Pulso el icono de Logseq Web Clipper y luego «Agregar a Logseq». Son dos acciones: abrir el complemento y confirmar el envío.</p>
+          </div>
+          <figure class="step-figure">
+            <!-- TODO: reemplazar por la captura real img/paso3-clipper.png -->
+            <div class="capture-frame">
+              <img src="img/paso3-clipper.png" alt="Panel de Logseq Web Clipper con el botón Agregar a Logseq" data-capture>
+              <span class="capture-pending" hidden>Captura pendiente</span>
+            </div>
+            <figcaption>Panel del clipper con «Agregar a Logseq».</figcaption>
+            <button type="button" class="btn btn-small btn-ghost capture-trigger" data-capture-src="img/paso3-clipper.png" data-capture-alt="Panel de Logseq Web Clipper con el botón Agregar a Logseq" data-capture-caption="Panel del clipper con «Agregar a Logseq».">Ver captura de respaldo</button>
+          </figure>
+        </li>
+
+        <li class="journey-step">
+          <div class="journey-step__content">
+            <div class="step-heading">
+              <span class="step-number" aria-hidden="true">4</span>
+              <h3>Queda en Logseq</h3>
+            </div>
+            <p>La nota se guarda como archivo local con el extracto, la referencia estructurada y el enlace funcional al PDF oficial.</p>
+            <p class="privacy-note"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg><span>Tus notas y expedientes se guardan en tu equipo</span></p>
+          </div>
+          <figure class="step-figure">
+            <!-- TODO: reemplazar por la captura real img/paso4-nota-logseq.png -->
+            <div class="capture-frame">
+              <img src="img/paso4-nota-logseq.png" alt="Nota guardada en Logseq con extracto, referencia y enlace" data-capture>
+              <span class="capture-pending" hidden>Captura pendiente</span>
+            </div>
+            <figcaption>Nota guardada en Logseq con extracto, referencia y enlace.</figcaption>
+            <button type="button" class="btn btn-small btn-ghost capture-trigger" data-capture-src="img/paso4-nota-logseq.png" data-capture-alt="Nota guardada en Logseq con extracto, referencia y enlace" data-capture-caption="Nota guardada en Logseq con extracto, referencia y enlace.">Ver captura de respaldo</button>
+          </figure>
+        </li>
+      </ol>
+
+      <aside class="failure-box" aria-labelledby="fallo-title">
+        <div class="notice__title">
+          <svg class="icon icon--lg" aria-hidden="true"><use href="#i-refresh"></use></svg>
+          <h3 id="fallo-title">Si algo falla</h3>
+        </div>
+        <p>Si el clipper muestra <code>Logseq is not running or API server is not started</code>, abre Logseq, reactiva la API HTTP y pulsa el botón de refrescar del complemento. El contenido seleccionado no se pierde.</p>
+        <div class="actions-row">
+          <!-- TODO: reemplazar por la captura real img/error-clipper.png -->
+          <button type="button" class="btn btn-small btn-ghost capture-trigger" data-capture-src="img/error-clipper.png" data-capture-alt="Aviso del clipper cuando la API HTTP no está activa" data-capture-caption="Aviso del clipper: Logseq is not running or API server is not started.">Ver captura del error</button>
+          <!-- TODO: reemplazar por la captura real img/recuperacion-clipper.png -->
+          <button type="button" class="btn btn-small btn-ghost capture-trigger" data-capture-src="img/recuperacion-clipper.png" data-capture-alt="Formulario del clipper recuperado tras refrescar" data-capture-caption="Formulario recuperado tras reactivar la API y refrescar el complemento.">Ver recuperación</button>
+        </div>
+      </aside>
+
+      <section class="backup-gallery" aria-labelledby="galeria-title">
+        <h3 id="galeria-title">Capturas de respaldo</h3>
+        <p class="fine-print">Si una imagen no está disponible, verás «Captura pendiente». Puedes abrir cada captura en grande.</p>
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <!-- TODO: imagen real en img/paso1-consulta.png -->
+            <button type="button" class="gallery-card capture-trigger" data-capture-src="img/paso1-consulta.png" data-capture-alt="Consulta en lenguaje natural en IAJURISS" data-capture-caption="Consulta en lenguaje natural en IAJURISS.">
+              <span class="capture-frame"><img src="img/paso1-consulta.png" alt="Consulta en lenguaje natural en IAJURISS" data-capture><span class="capture-pending" hidden>Captura pendiente</span></span>
+              <span class="gallery-caption">Consulta en IAJURISS</span>
+            </button>
+          </figure>
+          <figure class="gallery-item">
+            <!-- TODO: imagen real en img/paso2-referencias.png -->
+            <button type="button" class="gallery-card capture-trigger" data-capture-src="img/paso2-referencias.png" data-capture-alt="Resultado de IAJURISS con referencia y enlace al documento original" data-capture-caption="Resultado con referencia y enlace al documento original.">
+              <span class="capture-frame"><img src="img/paso2-referencias.png" alt="Resultado de IAJURISS con referencia y enlace al documento original" data-capture><span class="capture-pending" hidden>Captura pendiente</span></span>
+              <span class="gallery-caption">Referencias del resultado</span>
+            </button>
+          </figure>
+          <figure class="gallery-item">
+            <!-- TODO: imagen real en img/paso3-clipper.png -->
+            <button type="button" class="gallery-card capture-trigger" data-capture-src="img/paso3-clipper.png" data-capture-alt="Panel de Logseq Web Clipper con el botón Agregar a Logseq" data-capture-caption="Panel del clipper con «Agregar a Logseq».">
+              <span class="capture-frame"><img src="img/paso3-clipper.png" alt="Panel de Logseq Web Clipper con el botón Agregar a Logseq" data-capture><span class="capture-pending" hidden>Captura pendiente</span></span>
+              <span class="gallery-caption">Captura con el clipper</span>
+            </button>
+          </figure>
+          <figure class="gallery-item">
+            <!-- TODO: imagen real en img/paso4-nota-logseq.png -->
+            <button type="button" class="gallery-card capture-trigger" data-capture-src="img/paso4-nota-logseq.png" data-capture-alt="Nota guardada en Logseq con extracto, referencia y enlace" data-capture-caption="Nota guardada en Logseq con extracto, referencia y enlace.">
+              <span class="capture-frame"><img src="img/paso4-nota-logseq.png" alt="Nota guardada en Logseq con extracto, referencia y enlace" data-capture><span class="capture-pending" hidden>Captura pendiente</span></span>
+              <span class="gallery-caption">Nota en Logseq</span>
+            </button>
+          </figure>
+          <figure class="gallery-item">
+            <!-- TODO: imagen real en img/error-clipper.png -->
+            <button type="button" class="gallery-card capture-trigger" data-capture-src="img/error-clipper.png" data-capture-alt="Aviso del clipper cuando la API HTTP no está activa" data-capture-caption="Aviso del clipper: Logseq is not running or API server is not started.">
+              <span class="capture-frame"><img src="img/error-clipper.png" alt="Aviso del clipper cuando la API HTTP no está activa" data-capture><span class="capture-pending" hidden>Captura pendiente</span></span>
+              <span class="gallery-caption">Error del clipper</span>
+            </button>
+          </figure>
+          <figure class="gallery-item">
+            <!-- TODO: imagen real en img/recuperacion-clipper.png -->
+            <button type="button" class="gallery-card capture-trigger" data-capture-src="img/recuperacion-clipper.png" data-capture-alt="Formulario del clipper recuperado tras refrescar" data-capture-caption="Formulario recuperado tras reactivar la API y refrescar el complemento.">
+              <span class="capture-frame"><img src="img/recuperacion-clipper.png" alt="Formulario del clipper recuperado tras refrescar" data-capture><span class="capture-pending" hidden>Captura pendiente</span></span>
+              <span class="gallery-caption">Recuperación del clipper</span>
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <div class="actions-row">
+        <a class="btn btn-secondary" href="#investigar">Volver al paso 1</a>
+        <a class="btn btn-primary" href="#formarme">Continuar: formarme <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+    </section>
+
+    <section id="formarme" class="page-section" tabindex="-1" aria-labelledby="formarme-title">
+      <div class="section-header">
+        <span class="eyebrow">Paso 3</span>
+        <h2 id="formarme-title">Formarme en LegalTech</h2>
+        <p class="lead">Curso virtual de cinco módulos y un proyecto final, alojado en Kajabi. Al terminarlo recibes un certificado digital de finalización.</p>
+      </div>
+
+      <section aria-labelledby="modulos-title">
+        <h3 id="modulos-title">Módulos del curso</h3>
+        <div class="module-grid">
+          <article class="module-card">
+            <span class="module-label">Módulo 1</span>
+            <h4>Introducción al curso</h4>
+            <p>Objetivos, competencias, evaluaciones y panorama de herramientas LegalTech (vLex, NotebookLM, Gemini, Claude).</p>
+          </article>
+          <article class="module-card">
+            <span class="module-label">Módulo 2</span>
+            <h4>Marco regulatorio internacional y local</h4>
+            <p>EU AI Act, regulación en Venezuela, responsabilidad civil y marcos éticos.</p>
+          </article>
+          <article class="module-card">
+            <span class="module-label">Módulo 3</span>
+            <h4>Fundamentos técnicos para juristas</h4>
+            <p>Qué es y qué no es IA, procesamiento de lenguaje natural, caja negra, sesgos y alucinaciones.</p>
+          </article>
+          <article class="module-card">
+            <span class="module-label">Módulo 4</span>
+            <h4>Prompt engineering</h4>
+            <p>Diseño de prompts para tareas jurídicas (cláusulas, resúmenes, análisis de expedientes).</p>
+          </article>
+          <article class="module-card">
+            <span class="module-label">Módulo 5</span>
+            <h4>Verificación de fuentes y alucinaciones</h4>
+            <p>Verificación cruzada, detección de citas falsas, análisis crítico de antecedentes.</p>
+          </article>
+          <article class="module-card module-card--project">
+            <span class="module-label">Cierre del curso</span>
+            <h4>Proyecto final</h4>
+            <p>Aplicar la solución a un caso jurídico.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="actions-row">
+        <!-- TODO: reemplazar por la URL real del curso en Kajabi (constante KAJABI_URL en js/app.js). -->
+        <a class="btn btn-primary" href="https://TODO-URL-KAJABI.example" data-kajabi target="_blank" rel="noopener">Acceder al Curso Virtual <svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+      </div>
+      <p class="fine-print">El curso se aloja en Kajabi y se abre en una pestaña nueva.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>SmartIuris · Ponslink Software — Portal LegalTech</p>
+      <p>Investiga · Organiza · Fórmate</p>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title" aria-describedby="lightbox-caption">
+    <div class="lightbox__inner">
+      <button type="button" class="lightbox__close" aria-label="Cerrar captura">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <h2 id="lightbox-title" class="lightbox__title">Captura de respaldo</h2>
+      <div class="lightbox__media">
+        <img id="lightbox-image" alt="" hidden>
+        <div id="lightbox-pending" class="capture-pending" hidden>Captura pendiente</div>
+      </div>
+      <p id="lightbox-caption" class="lightbox__caption"></p>
+    </div>
+  </dialog>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

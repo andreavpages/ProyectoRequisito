@@ -12,6 +12,38 @@ Landing pública  →  Hub /inicio  →  1. Investigar  →  2. Capturar y organ
 > Estado actual: portal completo y navegable. **No hay login**: los botones
 > «Ingresar a SmartIuris» y «Entrar a SmartIuris» llevan directo a `/inicio`.
 
+## Sitio estático para la demo (GitHub Pages)
+
+En la **raíz del repositorio** hay una versión estática e independiente del
+portal, pensada para publicarse en GitHub Pages y guiar la demo:
+
+| Archivo | Contenido |
+| --- | --- |
+| `index.html` | Cuatro secciones con navegación por hash: `#inicio`, `#investigar`, `#asi-funciona`, `#formarme` |
+| `css/styles.css` | Identidad visual (azul marino, crema, vino tinto, Lato), responsive y foco visible |
+| `js/app.js` | Enlaces centralizados, pestañas por hash, respaldo de capturas y lightbox nativo |
+| `img/` | Logo, favicon y las seis capturas de la demo (ver `img/README.md`) |
+| `.nojekyll` | Evita que GitHub Pages procese el sitio con Jekyll |
+
+No usa API, `fetch`, `localhost` ni rutas absolutas: todos los recursos son
+relativos, así que funciona en `usuario.github.io/nombre-repo/` y al abrir el
+archivo con doble clic. Para probarlo en local:
+
+```bash
+python -m http.server 5500
+```
+
+Luego abre <http://localhost:5500/> (el servidor es solo para la prueba; el
+sitio no lo necesita). Para publicar: **Settings → Pages → Deploy from a
+branch → `main` / `/ (root)`**.
+
+Pendientes marcados con `TODO`:
+
+- URL real del curso en Kajabi → `KAJABI_URL` en `js/app.js`.
+- Nombre del grafo de Logseq → `LOGSEQ_GRAPH_URL` en `js/app.js`.
+- Las seis capturas reales → carpeta `img/` (mientras falten se muestra
+  «Captura pendiente»).
+
 ## Rutas
 
 | Ruta | Vista | Indexable |
