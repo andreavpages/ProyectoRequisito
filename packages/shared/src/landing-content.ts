@@ -1,8 +1,23 @@
-import type { AppContent, LandingContent, Pillar } from './types';
+import type { AppContent, LandingContent } from './types';
 
 const BRAND_IMAGE = '/images/legaltech.svg';
 
 const UPDATED_AT = '2026-12-14T00:00:00.000Z';
+
+/**
+ * TODO: reemplazar por la URL real del curso en Kajabi.
+ * Es el único lugar donde se define; cambiar aquí actualiza el portal.
+ */
+const KAJABI_COURSE_URL = 'https://TODO-URL-KAJABI.example';
+
+/**
+ * TODO: confirmar el enlace al grafo de Logseq (nombre del grafo incluido).
+ * Por ahora abre la app sin un grafo concreto.
+ */
+const LOGSEQ_GRAPH_URL = 'logseq://';
+
+const USAGE_NOTICE =
+  'Usa solo casos simulados o anonimizados. No ingreses datos personales de usuarios reales de la clínica.';
 
 /* ------------------------------------------------------------------ */
 /* Landing pública institucional                                       */
@@ -18,30 +33,30 @@ export const landingContent: LandingContent = {
   nav: [
     { label: 'Quiénes somos', href: '#quienes-somos' },
     { label: 'Qué ofrecemos', href: '#que-ofrecemos' },
-    { label: 'Privacidad', href: '#privacidad' },
+    { label: 'Acceso', href: '#acceso' },
   ],
 
   headerCta: {
     label: 'Ingresar a SmartIuris',
-    href: '/login',
+    href: '/inicio',
     icon: 'arrow_forward',
     variant: 'primary',
   },
 
   hero: {
-    badge: 'Ponslink Software · Solución para Derecho en Venezuela (UCV y UCAB)',
+    badge: 'Ponslink Software · Portal para Derecho en Venezuela (UCV y UCAB)',
     title: 'Tecnología jurídica seria y transparente para el último año de Derecho',
     description:
-      'En Ponslink Software diseñamos SmartIuris para acompañar a estudiantes de clínicas jurídicas, prácticas forenses y seminarios: unimos capacitación ética, búsqueda jurisprudencial verificable y gestión privada de expedientes en un solo ecosistema.',
+      'SmartIuris es el portal de entrada a las tres herramientas que usarás en tu práctica: investigar con IAJURISS, organizar tus notas con Logseq y formarte en el Curso Virtual LegalTech.',
     primaryCta: {
-      label: 'Explorar el ecosistema',
-      href: '#ingresar',
+      label: 'Ver las herramientas',
+      href: '#que-ofrecemos',
       icon: 'arrow_forward',
       variant: 'primary',
     },
     secondaryCta: {
-      label: 'Conocer qué ofrecemos',
-      href: '#que-ofrecemos',
+      label: 'Cómo funciona',
+      href: '#acceso',
       variant: 'secondary',
     },
   },
@@ -55,7 +70,7 @@ export const landingContent: LandingContent = {
       },
       {
         icon: 'lock',
-        text: 'Privacidad local: tus expedientes y notas viven en tu equipo, sin nube externa.',
+        text: 'Tus notas y expedientes se guardan en tu equipo.',
       },
       {
         icon: 'school',
@@ -69,160 +84,298 @@ export const landingContent: LandingContent = {
     title: 'Quiénes somos',
     paragraphs: [
       'Somos una consultora de software enfocada en crear herramientas sobrias y confiables para el ámbito académico y jurídico en Venezuela. Entendemos que el estudiante de último año maneja poco tiempo, alta carga documental y una legítima desconfianza hacia las herramientas de inteligencia artificial opacas.',
-      'Por eso construimos SmartIuris: una arquitectura híbrida que combina lo mejor de la investigación jurídica asistida, el estudio ético y la gestión personal del conocimiento bajo control total del estudiante.',
+      'Por eso creamos SmartIuris como portal de entrada: no reemplaza a las herramientas, te lleva a ellas en el orden correcto. Investigas con IAJURISS, organizas con Logseq y te formas en el Curso Virtual LegalTech.',
     ],
     image: {
       src: BRAND_IMAGE,
-      alt: 'Ilustración del ecosistema SmartIuris para la práctica jurídica',
+      alt: 'Ilustración del portal SmartIuris para la práctica jurídica',
       caption:
         'Diseñado junto a la realidad de clínicas jurídicas, dictámenes y seminarios en UCV y UCAB.',
     },
   },
 
   offerings: {
-    eyebrow: 'Ecosistema integrado',
+    eyebrow: 'Flujo de valor',
     title: 'Qué ofrecemos',
     description:
-      'Tres componentes conectados que cubren desde cómo aprender a usar la tecnología con ética hasta dónde guardar cada sentencia y expediente.',
+      'Tres herramientas reales, en el orden en que las usarás: investigar, organizar y formarte.',
     items: [
+      {
+        id: 'iajuriss',
+        icon: 'search',
+        tag: 'IA jurídica · Sitio web',
+        title: 'IAJURISS',
+        description:
+          'Búsqueda en lenguaje natural de legislación y sentencias del TSJ, con referencia y enlace al documento original.',
+        footerNote: 'Investiga y contrasta antes de citar',
+      },
+      {
+        id: 'logseq',
+        icon: 'folder_open',
+        tag: 'App de escritorio · Local',
+        title: 'Logseq + Web Clipper',
+        description:
+          'Captura desde el navegador y organiza tus notas en un grafo local: plantillas de expediente, enlaces bidireccionales y tarjetas de repaso.',
+        footerNote: 'Tus notas y expedientes se guardan en tu equipo',
+      },
       {
         id: 'curso-legaltech',
         icon: 'school',
         tag: 'Curso en línea',
         title: 'Curso Virtual LegalTech',
         description:
-          'Programa práctico en cinco módulos sobre uso ético de IA, ingeniería de prompts jurídicos, auditoría documental y verificación obligatoria de fuentes.',
-        footerNote: 'Incluye certificado digital verificable',
-      },
-      {
-        id: 'iajuriss',
-        icon: 'menu_book',
-        tag: 'IA especializada',
-        title: 'IAJURISS — Analítica e Investigación Jurídica',
-        description:
-          'La herramienta especializada del ecosistema: búsqueda semántica de legislación venezolana, doctrina y sentencias del TSJ, con enlaces directos al documento original para contrastar antes de citar.',
-        footerNote: 'Citas trazables sin cajas negras',
-      },
-      {
-        id: 'repositorio-local',
-        icon: 'folder_open',
-        tag: 'Logseq · IA generalista',
-        title: 'Repositorio Local de Expedientes',
-        description:
-          'Plantillas para casos simulados de clínica jurídica, captura directa desde el navegador, grafos de notas y tarjetas de repaso en tu equipo.',
-        footerNote: 'Guardado local, sin servidores externos',
+          'Cinco módulos sobre uso ético de IA, prompts jurídicos, auditoría documental y verificación de fuentes, con proyecto final.',
+        footerNote: 'Certificado digital de finalización',
       },
     ],
   },
 
   finalCta: {
-    anchorId: 'ingresar',
+    anchorId: 'acceso',
     icon: 'verified_user',
-    eyebrow: 'Privacidad y respaldo académico',
-    title: 'Comienza a organizar tus clínicas jurídicas y materias en un solo lugar',
+    eyebrow: 'Portal de entrada',
+    title: 'Empieza por donde toca: investiga, organiza y fórmate',
     description:
-      'Accede al ecosistema SmartIuris para entrar a tu aula virtual, consultar jurisprudencia o abrir tu repositorio local en Logseq.',
+      'Entra al portal y accede a las tres herramientas desde un solo lugar. Recuerda usar solo casos simulados o anonimizados.',
     cta: {
       label: 'Entrar a SmartIuris',
-      href: '/login',
+      href: '/inicio',
       icon: 'arrow_forward',
       variant: 'primary',
     },
   },
 
   footer: {
-    left: 'SmartIuris · Ponslink Software — Solución académica para Derecho en Venezuela',
-    right: 'Almacenamiento local privado · Fuentes verificables',
+    left: 'SmartIuris · Ponslink Software — Portal para Derecho en Venezuela',
+    right: 'Tres herramientas · Un flujo de trabajo',
   },
 
   updatedAt: UPDATED_AT,
 };
 
 /* ------------------------------------------------------------------ */
-/* Interfaz posterior al login                                         */
+/* Portal (/inicio) y pestañas de paso                                 */
 /* ------------------------------------------------------------------ */
-
-const pillars: readonly Pillar[] = [
-  {
-    id: 'curso-legaltech',
-    order: 1,
-    icon: 'menu_book',
-    title: 'Curso Virtual de Capacitación LegalTech',
-    eyebrow: 'Metodología y herramientas digitales para la práctica jurídica',
-    summary: 'Formación en Prompts Jurídicos, Ética y Verificación de Fuentes',
-    image: {
-      src: BRAND_IMAGE,
-      alt: 'Ilustración del ecosistema SmartIuris para la práctica jurídica',
-    },
-    highlights: [
-      'Uso ético de IA, ingeniería de prompts jurídicos y técnica forense.',
-      'Modelos de análisis de expedientes, gacetas y redacción de dictámenes.',
-      'Certificación académica universitaria.',
-    ],
-    cta: {
-      label: 'Acceder al Curso Virtual',
-      href: '#curso-legaltech',
-      icon: 'open_in_new',
-      variant: 'secondary',
-    },
-    status: 'Estado: Activo • 5 Módulos',
-  },
-  {
-    id: 'iajuriss',
-    order: 2,
-    icon: 'balance',
-    title: 'Herramienta Especializada IAJURISS',
-    eyebrow: 'Investigación jurídica asistida por IA y repositorio de expedientes',
-    summary: 'Búsqueda semántica de jurisprudencia del TSJ y Repositorio de Expedientes.',
-    image: {
-      src: '/images/pilar-herramienta.png',
-      alt: 'Panel de IAJURISS con búsqueda de jurisprudencia y expedientes',
-    },
-    highlights: [
-      'Búsqueda semántica de jurisprudencia del TSJ y legislación venezolana.',
-      'Plantillas de expedientes, dictámenes y notas bidireccionales locales.',
-      'Captura rápida y organización privada en tu equipo.',
-    ],
-    cta: {
-      label: 'Abrir IAJURISS',
-      href: '#iajuriss',
-      icon: 'play_arrow',
-      variant: 'primary',
-    },
-    status: 'Estado: Listo • Conexión Local Segura',
-  },
-];
 
 export const appContent: AppContent = {
   brand: {
     name: 'SmartIuris',
-    tagline: 'Ponslink Software — Ecosistema LegalTech',
+    tagline: 'Ponslink Software — Portal LegalTech',
     icon: 'balance',
   },
+
   nav: [
-    { label: 'Inicio', href: '#inicio', current: true },
-    { label: 'Mi Expediente', href: '#mi-expediente' },
-    { label: 'Formación LegalTech', href: '#formacion-legaltech' },
-    { label: 'Consultas Jurisprudenciales', href: '#consultas-jurisprudenciales' },
+    { label: 'Inicio', href: '/inicio' },
+    { label: '1. Investigar', href: '/investigar' },
+    { label: '2. Capturar y organizar', href: '/capturar-organizar' },
+    { label: '3. Formarme', href: '/formarme' },
   ],
-  user: {
-    greeting: 'Bienvenido, Estudiante de Derecho (Último Año)',
-    affiliation: 'UCV / UCAB — Práctica Forense y Clínicas Jurídicas',
-    initial: 'A',
-  },
-  privacyBadge: 'Almacenamiento Local Privado — Sin servidores externos',
-  hero: {
-    title: '¡Te damos la bienvenida a SmartIuris!',
-    subtitle:
-      'Tu ecosistema integrado de capacitación y asistencia jurídica práctica para el último año de Derecho',
+
+  privacyNote: 'Tus notas y expedientes se guardan en tu equipo.',
+
+  hub: {
+    eyebrow: 'Portal SmartIuris',
+    title: 'Tu flujo de trabajo jurídico en tres pasos',
     description:
-      'Organiza tus casos de clínicas jurídicas, analiza jurisprudencia del TSJ de forma asistida y capacítate en el uso ético de LegalTech en un solo lugar.',
+      'Investiga, organiza y fórmate con las herramientas que usarás en la clínica. Cada tarjeta te lleva directo a la herramienta.',
+    notice: USAGE_NOTICE,
+    cards: [
+      {
+        id: 'investigar',
+        order: 1,
+        icon: 'search',
+        title: 'Investigar en IAJURISS',
+        description:
+          'IAJURISS es un sitio web de IA jurídica venezolana: haz preguntas en lenguaje natural y obtén legislación y sentencias del TSJ con referencia y enlace al documento original.',
+        highlights: [
+          'Búsqueda en lenguaje natural.',
+          'Referencia y enlace al documento original.',
+          'Contrasta la cita antes de usarla.',
+        ],
+        cta: {
+          label: 'Abrir IAJURISS',
+          href: 'https://iajuriss.com',
+          icon: 'open_in_new',
+          external: true,
+        },
+      },
+      {
+        id: 'organizar',
+        order: 2,
+        icon: 'folder_open',
+        title: 'Organizar en Logseq',
+        description:
+          'Captura y ordena tus notas en un grafo local. Usa plantillas de expediente, enlaces bidireccionales y tarjetas de repaso para no perder el hilo.',
+        highlights: [
+          'Plantillas de expediente: divorcio, sucesión y compraventa.',
+          'Enlaces bidireccionales, grafo y tarjetas de repaso.',
+          'Captura desde el navegador con Logseq Web Clipper.',
+        ],
+        cta: {
+          label: 'Abrir mi repositorio',
+          href: LOGSEQ_GRAPH_URL,
+          icon: 'open_in_new',
+          external: true,
+        },
+        links: [
+          {
+            label: '¿No lo tienes? Descargar Logseq',
+            href: 'https://logseq.com',
+            icon: 'download',
+            external: true,
+          },
+          {
+            label: 'Guía de instalación del clipper',
+            href: '/capturar-organizar',
+            icon: 'arrow_forward',
+          },
+        ],
+      },
+      {
+        id: 'formarme',
+        order: 3,
+        icon: 'school',
+        title: 'Formarme en LegalTech',
+        description:
+          'Curso de cinco módulos y un proyecto final para usar la IA con criterio jurídico y verificar fuentes.',
+        highlights: [
+          'Cinco módulos y proyecto final.',
+          'Prompts jurídicos y uso ético de IA.',
+          'Verificación de fuentes.',
+        ],
+        cta: {
+          label: 'Acceder al Curso Virtual',
+          href: KAJABI_COURSE_URL,
+          icon: 'open_in_new',
+          external: true,
+        },
+      },
+    ],
   },
-  pillars,
+
+  investigate: {
+    eyebrow: 'Paso 1',
+    title: 'Investigar en IAJURISS',
+    description:
+      'IAJURISS es un sitio web de IA jurídica venezolana. Sirve para buscar legislación y sentencias del TSJ en lenguaje natural, con referencia y enlace al documento original.',
+    points: [
+      'Haz la pregunta como se la harías a un colega: «¿Qué ha dicho el TSJ sobre la pensión de alimentos en 2025?».',
+      'Revisa la referencia y abre el documento original.',
+      'Contrasta la cita con el texto oficial antes de incluirla en un escrito.',
+    ],
+    cta: {
+      label: 'Abrir IAJURISS',
+      href: 'https://iajuriss.com',
+      icon: 'open_in_new',
+      external: true,
+    },
+    note: 'IAJURISS es un sitio externo y se abre en una pestaña nueva. SmartIuris no aloja sus resultados.',
+  },
+
+  capture: {
+    eyebrow: 'Paso 2',
+    title: 'Capturar y organizar en Logseq',
+    description:
+      'Logseq es una app de escritorio local. Con el Logseq Web Clipper puedes guardar en tu grafo lo que encuentres en IAJURISS, sin copiar y pegar.',
+    notice: USAGE_NOTICE,
+    steps: [
+      {
+        order: 1,
+        title: 'Instala Logseq Web Clipper',
+        // TODO: enlace real a la ficha de la extensión (Chrome Web Store / Firefox Add-ons).
+        description:
+          'Añade la extensión del navegador. Está disponible en la tienda de tu navegador como «Logseq Web Clipper».',
+        screenshotCaption: 'Extensión instalada y visible en la barra del navegador.',
+      },
+      {
+        order: 2,
+        title: 'Activa la API HTTP de Logseq',
+        // TODO: confirmar la ruta exacta del ajuste según la versión de Logseq instalada.
+        description:
+          'Abre Logseq y entra en Ajustes → Funciones avanzadas. Activa la API HTTP y deja Logseq abierto mientras capturas.',
+        screenshotCaption: 'Ajustes de Logseq con la API HTTP activada.',
+      },
+      {
+        order: 3,
+        title: 'Captura desde IAJURISS',
+        // TODO: captura real del documento abierto en IAJURISS con el clipper.
+        description:
+          'Abre IAJURISS, busca el documento que necesitas y pulsa el icono de Logseq Web Clipper en el navegador.',
+        screenshotCaption: 'Documento de IAJURISS con el icono del clipper disponible.',
+      },
+      {
+        order: 4,
+        title: 'Pulsa «Agregar a Logseq»',
+        // TODO: captura real del panel del clipper con el grafo y la plantilla elegidos.
+        description:
+          'Elige el grafo y la plantilla de expediente. La nota queda guardada y enlazada en tu equipo.',
+        screenshotCaption: 'Panel del clipper con el botón «Agregar a Logseq».',
+      },
+    ],
+    downloadCta: {
+      label: 'Descargar Logseq',
+      href: 'https://logseq.com',
+      icon: 'download',
+      external: true,
+    },
+    openCta: {
+      label: 'Abrir IAJURISS',
+      href: 'https://iajuriss.com',
+      icon: 'open_in_new',
+      external: true,
+    },
+    note: 'El clipper solo funciona con Logseq abierto y la API HTTP activa.',
+  },
+
+  formation: {
+    eyebrow: 'Paso 3',
+    title: 'Formarme en LegalTech',
+    description:
+      'Curso virtual de cinco módulos y un proyecto final, alojado en Kajabi. Al terminarlo recibes un certificado digital de finalización.',
+    modules: [
+      {
+        order: 1,
+        title: 'Introducción',
+        description: 'Qué es LegalTech y cómo cambia la práctica jurídica.',
+      },
+      {
+        order: 2,
+        title: 'Marco regulatorio',
+        description: 'Límites y responsabilidades del uso de IA en el ejercicio del Derecho.',
+      },
+      {
+        order: 3,
+        title: 'Fundamentos técnicos',
+        description: 'Cómo funcionan los modelos y qué significa una alucinación.',
+      },
+      {
+        order: 4,
+        title: 'Prompt engineering',
+        description: 'Cómo formular preguntas jurídicas claras y verificables.',
+      },
+      {
+        order: 5,
+        title: 'Verificación de fuentes',
+        description: 'Contrastar citas, fechas y criterios antes de usar un texto.',
+      },
+    ],
+    projectTitle: 'Proyecto final',
+    projectDescription:
+      'Aplica lo aprendido a un caso simulado: investiga, organiza y redacta con fuentes verificadas.',
+    cta: {
+      label: 'Acceder al Curso Virtual',
+      href: KAJABI_COURSE_URL,
+      icon: 'open_in_new',
+      external: true,
+    },
+    note: 'El curso se aloja en Kajabi y se abre en una pestaña nueva.',
+  },
+
   footer: {
-    left: 'Privacidad garantizada: Tus datos y expedientes se almacenan localmente en tu equipo.',
-    right: 'Consultoría por Ponslink Software — Ingeniería de Requisitos 2026',
-    icon: 'verified_user',
+    left: 'Tus notas y expedientes se guardan en tu equipo.',
+    right: 'SmartIuris · Ponslink Software',
+    icon: 'lock',
   },
+
   updatedAt: UPDATED_AT,
 };

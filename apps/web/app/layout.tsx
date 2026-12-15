@@ -11,11 +11,11 @@ const lato = Lato({
 });
 
 const siteDescription =
-  'SmartIuris, de Ponslink Software: capacitación LegalTech, búsqueda jurisprudencial verificable y gestión privada de expedientes para estudiantes de Derecho en Venezuela (UCV y UCAB).';
+  'SmartIuris, de Ponslink Software: portal que conecta a estudiantes de Derecho en Venezuela (UCV y UCAB) con IAJURISS para investigar, Logseq para organizar y el Curso Virtual LegalTech para formarse.';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Quiénes somos y qué ofrecemos — SmartIuris',
+    default: 'Portal LegalTech para el último año de Derecho — SmartIuris',
     template: '%s · SmartIuris',
   },
   description: siteDescription,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_VE',
     siteName: 'SmartIuris',
-    title: 'Quiénes somos y qué ofrecemos — SmartIuris',
+    title: 'Portal LegalTech para el último año de Derecho — SmartIuris',
     description: siteDescription,
   },
 };

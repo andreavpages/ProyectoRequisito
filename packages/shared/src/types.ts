@@ -1,31 +1,28 @@
 /**
  * Contrato de datos compartido entre la API (Express) y la web (Next.js).
  *
- * La web tiene dos vistas con contenido y forma distintos, y cada una tiene
- * su propio tipo:
+ * La web es un portal de entrada a tres herramientas externas, en este orden:
  *
- *   LandingContent → página pública institucional (sin sesión).
- *   AppContent     → interfaz posterior al login (con usuario y su menú).
+ *   LandingContent → página pública institucional.
+ *   AppContent     → portal (/inicio) y sus tres pestañas de paso.
  */
 
-/** Iconos de Material Symbols utilizados en la app. */
+/** Iconos de Material Symbols utilizados en la web. */
 export type IconName =
   | 'arrow_forward'
   | 'balance'
-  | 'calendar_today'
+  | 'download'
+  | 'extension'
   | 'fact_check'
   | 'folder_open'
   | 'lock'
-  | 'login'
-  | 'logout'
   | 'menu_book'
-  | 'notifications'
   | 'open_in_new'
-  | 'play_arrow'
   | 'school'
+  | 'search'
   | 'verified_user';
 
-/** Variante visual de un llamado a la acción. */
+/** Variante visual de un llamado a la acción de la landing. */
 export type CtaVariant = 'primary' | 'secondary';
 
 export interface Brand {
@@ -37,7 +34,6 @@ export interface Brand {
 export interface NavItem {
   readonly label: string;
   readonly href: string;
-  readonly current?: boolean;
 }
 
 export interface Cta {
@@ -91,7 +87,7 @@ export interface AboutSection {
   readonly image: SectionImage;
 }
 
-/** Cada componente del ecosistema (curso, investigación, repositorio). */
+/** Cada herramienta del portal (IAJURISS, Logseq, curso). */
 export interface Offering {
   readonly id: string;
   readonly icon: IconName;
@@ -132,48 +128,93 @@ export interface LandingContent {
 }
 
 /* ------------------------------------------------------------------ */
-/* Interfaz posterior al login                                         */
+/* Portal (/inicio) y pestañas de paso                                 */
 /* ------------------------------------------------------------------ */
 
-export interface Hero {
-  readonly title: string;
-  readonly subtitle: string;
-  readonly description: string;
+export interface ToolLink {
+  readonly label: string;
+  readonly href: string;
+  readonly icon?: IconName;
+  /** `true` para abrir en pestaña nueva con `rel="noopener noreferrer"`. */
+  readonly external?: boolean;
 }
 
-export interface PillarImage {
-  readonly src: string;
-  readonly alt: string;
-  readonly unoptimized?: boolean;
-}
-
-export interface Pillar {
+/** Tarjeta del hub: una herramienta externa y su acceso directo. */
+export interface ToolCard {
   readonly id: string;
   readonly order: number;
   readonly icon: IconName;
   readonly title: string;
-  readonly eyebrow: string;
-  readonly summary: string;
-  readonly image: PillarImage;
+  readonly description: string;
   readonly highlights: readonly string[];
-  readonly cta: Cta;
-  readonly status: string;
+  readonly cta: ToolLink;
+  /** Enlaces secundarios (descarga, guía de instalación). */
+  readonly links?: readonly ToolLink[];
 }
 
-/** Usuario autenticado (por ahora datos de demostración). */
-export interface SessionUser {
-  readonly greeting: string;
-  readonly affiliation: string;
-  readonly initial: string;
+export interface HubSection {
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly description: string;
+  /** Aviso de uso responsable visible en el portal. */
+  readonly notice: string;
+  readonly cards: readonly ToolCard[];
+}
+
+export interface InvestigateSection {
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly description: string;
+  readonly points: readonly string[];
+  readonly cta: ToolLink;
+  readonly note: string;
+}
+
+export interface CaptureStep {
+  readonly order: number;
+  readonly title: string;
+  readonly description: string;
+  /** Pie de la captura que irá en el marcador de imagen. */
+  readonly screenshotCaption: string;
+}
+
+export interface CaptureSection {
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly description: string;
+  readonly notice: string;
+  readonly steps: readonly CaptureStep[];
+  readonly downloadCta: ToolLink;
+  readonly openCta: ToolLink;
+  readonly note: string;
+}
+
+export interface FormationModule {
+  readonly order: number;
+  readonly title: string;
+  readonly description: string;
+}
+
+export interface FormationSection {
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly description: string;
+  readonly modules: readonly FormationModule[];
+  readonly projectTitle: string;
+  readonly projectDescription: string;
+  readonly cta: ToolLink;
+  readonly note: string;
 }
 
 export interface AppContent {
   readonly brand: Brand;
   readonly nav: readonly NavItem[];
-  readonly user: SessionUser;
-  readonly privacyBadge: string;
-  readonly hero: Hero;
-  readonly pillars: readonly Pillar[];
+  /** Recordatorio de que el trabajo de Logseq vive en el equipo. */
+  readonly privacyNote: string;
+  readonly hub: HubSection;
+  readonly investigate: InvestigateSection;
+  readonly capture: CaptureSection;
+  readonly formation: FormationSection;
   readonly footer: FooterContent;
   readonly updatedAt: string;
 }
@@ -181,7 +222,6 @@ export interface AppContent {
 /* ------------------------------------------------------------------ */
 /* Respuestas de la API                                                */
 /* ------------------------------------------------------------------ */
-
 export interface ResponseMeta {
   readonly generatedAt: string;
   readonly totalItems: number;

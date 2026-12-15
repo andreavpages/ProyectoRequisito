@@ -6,11 +6,11 @@ export interface FinalCtaSectionProps {
   readonly finalCta: FinalCtaSectionContent;
 }
 
-/** Bloque de privacidad + llamada a la acción final (lleva al login). */
+/** Bloque de acceso al portal (lleva a /inicio). */
 export function FinalCtaSection({ finalCta }: FinalCtaSectionProps) {
   return (
     <section
-      id="privacidad"
+      id={finalCta.anchorId}
       aria-labelledby="titulo-cta-final"
       className="flex flex-col justify-between gap-gutter-lg rounded-md border border-outline-variant bg-surface-muted p-gutter-lg md:p-gutter-xl lg:flex-row lg:items-center"
     >
@@ -29,7 +29,7 @@ export function FinalCtaSection({ finalCta }: FinalCtaSectionProps) {
         </p>
       </div>
 
-      <div id={finalCta.anchorId} className="flex shrink-0 flex-wrap items-center gap-gutter-sm">
+      <div className="flex shrink-0 flex-wrap items-center gap-gutter-sm">
         <Link
           href={finalCta.cta.href}
           className="inline-flex items-center justify-center gap-gutter-sm rounded-md bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-offset-4"

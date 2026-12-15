@@ -10,6 +10,7 @@
   "scripts": {
     "predev": "node scripts/check-ports.mjs",
     "dev": "concurrently -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:fresh": "node scripts/free-ports.mjs && npm run dev",
     "ports:free": "node scripts/free-ports.mjs",
     "dev:web": "npm run dev --workspace @smart-iuris/web",
     "dev:api": "npm run dev --workspace @smart-iuris/api",

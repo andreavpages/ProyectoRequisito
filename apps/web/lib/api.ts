@@ -9,18 +9,9 @@ const API_URL = process.env.API_URL ?? 'http://localhost:4000';
 const REVALIDATE_SECONDS = 60;
 const REQUEST_TIMEOUT_MS = 3_000;
 
-export type ContentSource = 'api' | 'fallback';
-
-export interface ContentResult<T> {
-  readonly content: T;
-  readonly source: ContentSource;
-}
-
 interface LoadOptions<T> {
   readonly path: string;
   readonly fallback: T;
-  /** `public` = cacheable como la landing; `private` = contenido con sesión. */
-  readonly cache: 'public' | 'private';
   readonly isValid: (value: unknown) => value is T;
 }
 
@@ -31,21 +22,19 @@ interface LoadOptions<T> {
  * falla, se devuelve el contenido del paquete compartido y se registra el
  * incidente en los logs del servidor.
  */
-export function getLandingContent(): Promise<ContentResult<LandingContent>> {
+export function getLandingContent(): Promise<LandingContent> {
   return loadContent({
     path: '/api/landing',
     fallback: landingContent,
-    cache: 'public',
     isValid: isLandingContent,
   });
 }
 
-/** Contenido de la interfaz posterior al login (`/inicio`). */
-export function getAppContent(): Promise<ContentResult<AppContent>> {
+/** Contenido del portal (`/inicio`) y de sus pestañas de paso. */
+export function getAppContent(): Promise<AppContent> {
   return loadContent({
     path: '/api/app',
     fallback: appContent,
-    cache: 'private',
     isValid: isAppContent,
   });
 }
@@ -53,16 +42,13 @@ export function getAppContent(): Promise<ContentResult<AppContent>> {
 async function loadContent<T>({
   path,
   fallback,
-  cache,
   isValid,
-}: LoadOptions<T>): Promise<ContentResult<T>> {
+}: LoadOptions<T>): Promise<T> {
   try {
     const response = await fetch(new URL(path, API_URL), {
       headers: { accept: 'application/json' },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      ...(cache === 'public'
-        ? { next: { revalidate: REVALIDATE_SECONDS, tags: ['landing'] } }
-        : { cache: 'no-store' as const }),
+      next: { revalidate: REVALIDATE_SECONDS },
     });
 
     if (!response.ok) {
@@ -75,14 +61,14 @@ async function loadContent<T>({
       throw new Error('la respuesta no tiene el formato esperado');
     }
 
-    return { content: payload.data, source: 'api' };
+    return payload.data;
   } catch (error) {
     console.warn(
       `[contenido] API no disponible en ${API_URL}${path} (${describeError(error)}). ` +
         'Se usa el contenido local del paquete compartido.',
     );
 
-    return { content: fallback, source: 'fallback' };
+    return fallback;
   }
 }
 
@@ -107,16 +93,19 @@ function isLandingContent(value: unknown): value is LandingContent {
 }
 
 function isAppContent(value: unknown): value is AppContent {
-  if (!isRecord(value)) {
+  if (!isRecord(value) || !isRecord(value.hub)) {
     return false;
   }
 
+  const { cards } = value.hub;
+
   return (
-    Array.isArray(value.pillars) &&
-    value.pillars.length > 0 &&
-    isRecord(value.user) &&
-    'greeting' in value.user &&
-    isRecord(value.hero)
+    Array.isArray(value.nav) &&
+    Array.isArray(cards) &&
+    cards.length === 3 &&
+    isRecord(value.investigate) &&
+    isRecord(value.capture) &&
+    isRecord(value.formation)
   );
 }
 

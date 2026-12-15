@@ -13,7 +13,7 @@ export interface PublicHeaderProps {
  * Cabecera institucional de la landing.
  *
  * No hay usuario ni sesión: marca, navegación por secciones y el acceso
- * al sistema. El botón es el único camino hacia el login.
+ * directo al portal. El botón es el único camino hacia /inicio.
  */
 export function PublicHeader({ brand, nav, cta }: PublicHeaderProps) {
   return (
@@ -22,7 +22,6 @@ export function PublicHeader({ brand, nav, cta }: PublicHeaderProps) {
         <Link
           href="/"
           className="flex items-center gap-gutter-sm rounded-md focus-visible:outline-offset-4"
-          aria-label={`${brand.name} — ir al inicio`}
         >
           <Image
             src="/images/ponslink-logo.svg"
