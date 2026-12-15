@@ -58,12 +58,6 @@ function showTab(id, options = {}) {
     }
   });
 
-  const activeSection = document.getElementById(targetId);
-
-  if (options.focus && activeSection) {
-    activeSection.focus({ preventScroll: true });
-  }
-
   if (options.scroll) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -78,7 +72,6 @@ function showInicioAnchor() {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   anchor.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
-  anchor.focus({ preventScroll: true });
 }
 
 function initTabs() {
@@ -96,7 +89,7 @@ function initTabs() {
       showInicioAnchor();
       return;
     }
-    showTab(getTabFromHash(), { focus: true, scroll: true });
+    showTab(getTabFromHash(), { scroll: true });
   });
 }
 
