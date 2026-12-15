@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ArquitecturaSection } from '@/components/hub/ArquitecturaSection';
 import { HubHero } from '@/components/hub/HubHero';
 import { ToolGrid } from '@/components/hub/ToolGrid';
 import { AppShell } from '@/components/layout/AppShell';
@@ -28,6 +29,7 @@ export default async function InicioPage() {
       <HubHero hub={content.hub} />
       <EthicsNotice text={content.hub.notice} />
       <ToolGrid cards={content.hub.cards} />
+      <ArquitecturaSection />
     </AppShell>
   );
 }

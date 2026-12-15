@@ -411,6 +411,28 @@ html.js .page-section.is-active { display: block; }
 .module-label { color: var(--wine); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .module-card--project { grid-column: 1 / -1; background: var(--cream-light); border-color: var(--border-strong); }
 
+/* Arquitectura */
+.arquitectura { margin-top: 2.5rem; scroll-margin-top: 7rem; }
+.arquitectura__header { margin-bottom: 1.25rem; }
+.arquitectura__header::after {
+  content: "";
+  width: 72px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--wine);
+}
+.arq-diagrama { width: 100%; max-width: 880px; height: auto; display: block; margin-inline: auto; }
+.arq-caja { fill: var(--white); stroke: var(--navy); stroke-width: 3; }
+.arq-caja-curso { fill: var(--wine-soft); stroke: var(--wine); stroke-width: 3; }
+.arq-titulo { font-family: var(--font); font-weight: 700; font-size: 26px; fill: var(--navy); }
+.arq-titulo-curso { font-family: var(--font); font-weight: 700; font-size: 23px; fill: var(--wine); }
+.arq-sub { font-family: var(--font); font-size: 17px; fill: var(--text-muted); }
+.arq-rotulo { font-family: var(--font); font-style: italic; font-size: 18px; fill: var(--text-muted); }
+.arq-nota { font-family: var(--font); font-style: italic; font-size: 17px; fill: var(--text-muted); }
+.arq-flecha { stroke: var(--navy); stroke-width: 3; }
+.arq-cabeza { fill: var(--navy); }
+.arq-punteada { stroke: var(--wine); stroke-width: 3; stroke-dasharray: 6 6; }
+
 /* Pie */
 .site-footer { background: var(--navy); color: var(--cream); }
 .footer-inner {

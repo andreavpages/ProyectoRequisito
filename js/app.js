@@ -34,6 +34,9 @@ function applyExternalLinks() {
 
 const TAB_IDS = ['inicio', 'investigar', 'asi-funciona', 'formarme'];
 
+// No es una pestaña: es una sección al final de #inicio.
+const INICIO_ANCHOR_ID = 'arquitectura';
+
 function getTabFromHash() {
   const id = window.location.hash.replace(/^#/, '');
   return TAB_IDS.includes(id) ? id : 'inicio';
@@ -67,16 +70,32 @@ function showTab(id, options = {}) {
   }
 }
 
+function showInicioAnchor() {
+  showTab('inicio');
+
+  const anchor = document.getElementById(INICIO_ANCHOR_ID);
+  if (!anchor) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  anchor.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+  anchor.focus({ preventScroll: true });
+}
+
 function initTabs() {
   const initialTab = getTabFromHash();
+  const initialHash = window.location.hash.slice(1);
 
-  if (!window.location.hash || !TAB_IDS.includes(window.location.hash.slice(1))) {
+  if (!window.location.hash || (!TAB_IDS.includes(initialHash) && initialHash !== INICIO_ANCHOR_ID)) {
     history.replaceState(null, '', '#' + initialTab);
   }
 
   showTab(initialTab);
 
   window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#' + INICIO_ANCHOR_ID) {
+      showInicioAnchor();
+      return;
+    }
     showTab(getTabFromHash(), { focus: true, scroll: true });
   });
 }

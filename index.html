@@ -43,6 +43,7 @@
       </a>
       <nav class="site-nav" aria-label="Navegación principal">
         <a href="#inicio" data-tab="inicio" aria-current="page">Inicio</a>
+        <a href="#arquitectura">Arquitectura</a>
         <a href="#investigar" data-tab="investigar">1. Investigar</a>
         <a href="#asi-funciona" data-tab="asi-funciona">2. Así funciona</a>
         <a href="#formarme" data-tab="formarme">3. Formarme</a>
@@ -126,6 +127,36 @@
           </div>
         </article>
       </div>
+
+      <section id="arquitectura" class="arquitectura" tabindex="-1" aria-labelledby="arquitectura-title">
+        <div class="section-header arquitectura__header">
+          <h2 id="arquitectura-title">Arquitectura</h2>
+        </div>
+
+        <svg class="arq-diagrama" viewBox="0 0 1020 270" role="img" aria-labelledby="arq-svg-title arq-svg-desc" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <title id="arq-svg-title">Diagrama de arquitectura: IAJURISS → Send To Logseq → API local → Logseq</title>
+          <desc id="arq-svg-desc">IAJURISS (app de terceros) envía el texto seleccionado a Send To Logseq (extensión del navegador; clic derecho sobre el texto). Send To Logseq envía a Logseq 0.10.15 (grafo local en Markdown) mediante API HTTP local con token (127.0.0.1:12315), un bloque con texto, etiqueta y URL. El curso virtual de LegalTech (Kajabi) enseña el proceso.</desc>
+          <defs>
+            <marker id="arq-cabeza-flecha" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L10,5 L0,10 z" class="arq-cabeza"></path>
+            </marker>
+          </defs>
+          <rect x="170" y="16" width="430" height="60" rx="12" class="arq-caja-curso"></rect>
+          <text x="385" y="53" text-anchor="middle"><tspan x="385" dy="0" class="arq-titulo-curso">Curso virtual de LegalTech (Kajabi)</tspan></text>
+          <line x1="385" y1="130" x2="385" y2="76" class="arq-punteada"></line>
+          <text x="397" y="110" text-anchor="start" class="arq-rotulo"><tspan x="397" dy="0">enseña el proceso</tspan></text>
+          <rect x="10" y="130" width="190" height="120" rx="12" class="arq-caja"></rect>
+          <text x="105" y="184" text-anchor="middle"><tspan x="105" dy="0" class="arq-titulo">IAJURISS</tspan><tspan x="105" dy="26" class="arq-sub">(app de terceros)</tspan></text>
+          <line x1="200" y1="190" x2="238" y2="190" class="arq-flecha" marker-end="url(#arq-cabeza-flecha)"></line>
+          <rect x="240" y="130" width="290" height="120" rx="12" class="arq-caja"></rect>
+          <text x="385" y="171" text-anchor="middle"><tspan x="385" dy="0" class="arq-titulo">Send To Logseq</tspan><tspan x="385" dy="26" class="arq-sub">(extensión; clic derecho sobre</tspan><tspan x="385" dy="26" class="arq-sub">el texto seleccionado)</tspan></text>
+          <line x1="530" y1="190" x2="758" y2="190" class="arq-flecha" marker-end="url(#arq-cabeza-flecha)"></line>
+          <text x="645" y="160" text-anchor="middle" class="arq-rotulo"><tspan x="645" dy="0">API HTTP local con token</tspan><tspan x="645" dy="20">(127.0.0.1:12315)</tspan></text>
+          <text x="645" y="216" text-anchor="middle" class="arq-nota"><tspan x="645" dy="0">bloque con texto,</tspan><tspan x="645" dy="20">etiqueta y URL</tspan></text>
+          <rect x="760" y="130" width="250" height="120" rx="12" class="arq-caja"></rect>
+          <text x="885" y="184" text-anchor="middle"><tspan x="885" dy="0" class="arq-titulo">Logseq 0.10.15</tspan><tspan x="885" dy="26" class="arq-sub">(grafo local en Markdown)</tspan></text>
+        </svg>
+      </section>
     </section>
 
     <section id="investigar" class="page-section" tabindex="-1" aria-labelledby="investigar-title">

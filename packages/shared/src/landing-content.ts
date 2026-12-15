@@ -166,6 +166,7 @@ export const appContent: AppContent = {
 
   nav: [
     { label: 'Inicio', href: '/inicio' },
+    { label: 'Arquitectura', href: '/inicio#arquitectura' },
     { label: '1. Investigar', href: '/investigar' },
     { label: '2. Capturar y organizar', href: '/capturar-organizar' },
     { label: '3. Formarme', href: '/formarme' },
