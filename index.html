@@ -303,10 +303,8 @@
         </div>
         <p>Si el clipper muestra <code>Logseq is not running or API server is not started</code>, abre Logseq, reactiva la API HTTP y pulsa el botón de refrescar del complemento. El contenido seleccionado no se pierde.</p>
         <div class="actions-row">
-          <!-- TODO: reemplazar por la captura real img/error-clipper.png -->
-          <button type="button" class="btn btn-small btn-ghost capture-trigger" data-capture-src="img/error-clipper.png" data-capture-alt="Aviso del clipper cuando la API HTTP no está activa" data-capture-caption="Aviso del clipper: Logseq is not running or API server is not started.">Ver captura del error</button>
-          <!-- TODO: reemplazar por la captura real img/recuperacion-clipper.png -->
-          <button type="button" class="btn btn-small btn-ghost capture-trigger" data-capture-src="img/recuperacion-clipper.png" data-capture-alt="Formulario del clipper recuperado tras refrescar" data-capture-caption="Formulario recuperado tras reactivar la API y refrescar el complemento.">Ver recuperación</button>
+          <button type="button" class="btn btn-small btn-ghost capture-trigger" data-capture-src="public/evidencias/rnf09-error.png" data-capture-alt="Panel del complemento mostrando el mensaje Logseq is not running or API server is not started sobre la página de IAJURISS." data-capture-caption="Aviso del clipper: Logseq is not running or API server is not started.">Ver captura del error</button>
+          <button type="button" class="btn btn-small btn-ghost capture-trigger" data-capture-src="public/evidencias/rnf09-recuperacion.png" data-capture-alt="Complemento tras refrescar, con el formulario cargado y el botón Agregar a Logseq habilitado." data-capture-caption="Formulario recuperado tras reactivar la API y refrescar el complemento.">Ver recuperación</button>
         </div>
       </aside>
 
@@ -380,7 +378,7 @@
       </button>
       <h2 id="lightbox-title" class="lightbox__title">Captura de respaldo</h2>
       <div class="lightbox__media">
-        <img id="lightbox-image" alt="" hidden>
+        <img id="lightbox-image" alt="" loading="lazy" hidden>
         <div id="lightbox-pending" class="capture-pending" hidden>Captura pendiente</div>
       </div>
       <p id="lightbox-caption" class="lightbox__caption"></p>

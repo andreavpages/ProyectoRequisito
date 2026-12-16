@@ -148,17 +148,16 @@ function initLightbox() {
     image.alt = trigger.dataset.captureAlt || '';
     image.hidden = !available;
     pending.hidden = available;
-
-    if (available && src) {
-      image.src = src;
-    } else {
-      image.removeAttribute('src');
-    }
+    image.removeAttribute('src');
 
     if (typeof lightbox.showModal === 'function') {
       if (!lightbox.open) lightbox.showModal();
     } else {
       lightbox.setAttribute('open', '');
+    }
+
+    if (available && src) {
+      image.src = src;
     }
   }
 
@@ -166,7 +165,13 @@ function initLightbox() {
     trigger.addEventListener('click', () => open(trigger));
   });
 
+  image.addEventListener('load', () => {
+    image.hidden = false;
+    pending.hidden = true;
+  });
+
   image.addEventListener('error', () => {
+    if (!image.getAttribute('src')) return;
     image.hidden = true;
     pending.hidden = false;
     title.textContent = 'Captura pendiente';
