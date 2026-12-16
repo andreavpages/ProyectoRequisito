@@ -10,7 +10,7 @@ const KAJABI_URL = 'https://ponslink.mykajabi.com/offers/oxMh5LZ3/checkout';
 // TODO: confirmar el nombre del grafo de Logseq y cambiar el enlace.
 const LOGSEQ_GRAPH_URL = 'logseq://';
 
-const IAJURISS_URL = 'https://iajuriss.com';
+const IAJURISS_URL = 'https://iajuriss.com/chat-pro';
 const LOGSEQ_DOWNLOAD_URL = 'https://logseq.com';
 
 function applyExternalLinks() {

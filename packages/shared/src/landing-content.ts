@@ -195,7 +195,7 @@ export const appContent: AppContent = {
         ],
         cta: {
           label: 'Abrir IAJURISS',
-          href: 'https://iajuriss.com',
+          href: 'https://iajuriss.com/chat-pro',
           icon: 'open_in_new',
           external: true,
         },
@@ -266,7 +266,7 @@ export const appContent: AppContent = {
     ],
     cta: {
       label: 'Abrir IAJURISS',
-      href: 'https://iajuriss.com',
+      href: 'https://iajuriss.com/chat-pro',
       icon: 'open_in_new',
       external: true,
     },
@@ -321,7 +321,7 @@ export const appContent: AppContent = {
     },
     openCta: {
       label: 'Abrir IAJURISS',
-      href: 'https://iajuriss.com',
+      href: 'https://iajuriss.com/chat-pro',
       icon: 'open_in_new',
       external: true,
     },
