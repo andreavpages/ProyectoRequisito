@@ -37,12 +37,12 @@ Luego abre <http://localhost:5500/> (el servidor es solo para la prueba; el
 sitio no lo necesita). Para publicar: **Settings → Pages → Deploy from a
 branch → `main` / `/ (root)`**.
 
+La URL del curso en Kajabi ya está configurada en `KAJABI_URL` (`js/app.js`).
 Pendientes marcados con `TODO`:
 
-- URL real del curso en Kajabi → `KAJABI_URL` en `js/app.js`.
 - Nombre del grafo de Logseq → `LOGSEQ_GRAPH_URL` en `js/app.js`.
-- Las seis capturas reales → carpeta `img/` (mientras falten se muestra
-  «Captura pendiente»).
+- Capturas de error y recuperación de la tarjeta «Si algo falla» → carpeta
+  `img/` (mientras falten se muestra «Captura pendiente»).
 
 ## Rutas
 
@@ -317,15 +317,15 @@ Todos están marcados con `TODO` en el código:
 
 | Dato | Dónde |
 | --- | --- |
-| **URL real del curso en Kajabi** | `KAJABI_COURSE_URL` en `packages/shared/src/landing-content.ts` |
-| **Grafo de Logseq** (enlace con nombre de grafo) | `LOGSEQ_GRAPH_URL` en el mismo archivo |
+| **Grafo de Logseq** (enlace con nombre de grafo) | `LOGSEQ_GRAPH_URL` en `packages/shared/src/landing-content.ts` |
 | **Capturas del clipper** (4 imágenes) | `ScreenshotPlaceholder` en `apps/web/app/capturar-organizar/page.tsx` |
 | **Ficha real de la extensión** (Chrome/Firefox) | Comentario del paso 1 en `landing-content.ts` |
 | **Ruta exacta del ajuste de la API HTTP** según versión de Logseq | Comentario del paso 2 en `landing-content.ts` |
 | **Fotografía de «Quiénes somos»** | `about.image` en `landing-content.ts` (hoy es un SVG de marca) |
 
-Para cambiar la URL del curso basta con editar `KAJABI_COURSE_URL`: se actualiza
-en el hub y en `/formarme` a la vez.
+La URL del curso en Kajabi ya está configurada en `KAJABI_COURSE_URL`
+(`https://ponslink.mykajabi.com/offers/oxMh5LZ3/checkout`). Para cambiarla basta
+con editar esa constante: se actualiza en el hub y en `/formarme` a la vez.
 
 ---
 

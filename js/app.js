@@ -4,8 +4,8 @@
    Enlaces centralizados
    ------------------------------------------------------------------ */
 
-// TODO: reemplazar por la URL real del curso en Kajabi.
-const KAJABI_URL = 'https://TODO-URL-KAJABI.example';
+// URL del curso en Kajabi.
+const KAJABI_URL = 'https://ponslink.mykajabi.com/offers/oxMh5LZ3/checkout';
 
 // TODO: confirmar el nombre del grafo de Logseq y cambiar el enlace.
 const LOGSEQ_GRAPH_URL = 'logseq://';

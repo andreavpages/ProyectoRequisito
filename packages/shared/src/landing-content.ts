@@ -5,10 +5,10 @@ const BRAND_IMAGE = '/images/legaltech.svg';
 const UPDATED_AT = '2026-12-14T00:00:00.000Z';
 
 /**
- * TODO: reemplazar por la URL real del curso en Kajabi.
+ * URL del curso en Kajabi.
  * Es el único lugar donde se define; cambiar aquí actualiza el portal.
  */
-const KAJABI_COURSE_URL = 'https://TODO-URL-KAJABI.example';
+const KAJABI_COURSE_URL = 'https://ponslink.mykajabi.com/offers/oxMh5LZ3/checkout';
 
 /**
  * TODO: confirmar el enlace al grafo de Logseq (nombre del grafo incluido).
